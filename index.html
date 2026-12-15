@@ -30,8 +30,8 @@ const $=id=>document.getElementById(id), money=v=>'NT$ '+Math.round(v).toLocaleS
 const modeLabels={hour:'每小時',person:'每學員',fixed:'固定／單次',project:'案',flow:'流程',month:'月',session:'次',consultHour:'小時'};
 const courseModes=['hour','person','fixed'], consultModes=['project','flow','month','session','consultHour'];
 let course=[],consult=[],costHidden=false;
-const sampleCourse=()=>[{name:'講師授課費',mode:'hour',qty:1,price:8000,cost:''},{name:'助教實作輔導',mode:'hour',qty:1,price:2000,cost:''},{name:'課前需求訪談與教材客製',mode:'fixed',qty:1,price:0,cost:''},{name:'教材／工具授權',mode:'person',qty:1,price:0,cost:''},{name:'交通及其他費用',mode:'fixed',qty:1,price:0,cost:''}];
-const sampleConsult=()=>[{name:'流程健檢與需求盤點',mode:'project',qty:1,price:30000,cost:''},{name:'單一流程自動化建置（含測試及交付）',mode:'flow',qty:1,price:80000,cost:''},{name:'系統串接／額外客製開發',mode:'project',qty:0,price:0,cost:''},{name:'顧問陪跑與維運',mode:'month',qty:0,price:30000,cost:''}];
+const sampleCourse=()=>[{name:'講師授課費',mode:'hour',qty:1,price:10000,cost:''},{name:'助教實作輔導',mode:'hour',qty:3,price:2000,cost:''},{name:'課前需求訪談與教材客製',mode:'fixed',qty:1,price:0,cost:''},{name:'教材／工具授權',mode:'person',qty:1,price:0,cost:''},{name:'Aiwow(贈送單年度使用)',mode:'fixed',qty:120000,price:0,cost:''}];
+const sampleConsult=()=>[{name:'數位轉型診斷服務',mode:'project',qty:1,price:100000,cost:''},{name:'單一流程自動化建置（含測試及交付）',mode:'flow',qty:1,price:80000,cost:''},{name:'系統串接／額外客製開發',mode:'project',qty:0,price:0,cost:''},{name:'顧問陪跑與維運',mode:'month',qty:0,price:30000,cost:''}];
 const fields=['company','client','project','date','validity','contact','hours','people','discountType','discount','tax','overhead','notes'];
 function localDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function rowFactor(r,kind){return num(r.qty)*(kind==='course'?(r.mode==='hour'?num($('hours').value):r.mode==='person'?num($('people').value):1):1);}
