@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+_site/
+node_modules/
+.env
+.env.*
+!.env.example
+
+# 本機匯出的報價與內部成本設定
+*_內部試算.json
+*_客戶報價.csv
+*.pdf
